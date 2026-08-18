@@ -212,9 +212,9 @@ func (a *API) handoff(w http.ResponseWriter, r *http.Request, next domain.CareTa
 	input := repository.HandoffInput{CareTaskID: r.PathValue("id"), From: in.From, To: in.To, Location: in.Location, RecordedAt: in.RecordedAt, Note: in.Note}
 	var err error
 	if next == domain.CareTaskHandoffPending {
-		err = a.service.HandoffUnchecked(r.Context(), meta(r), input, in.Version)
+		err = a.service.HandoffChecked(r.Context(), meta(r), input, in.Version)
 	} else {
-		err = a.service.ReceiveUnchecked(r.Context(), meta(r), input, in.Version)
+		err = a.service.AcceptChecked(r.Context(), meta(r), input, in.Version)
 	}
 	if err != nil {
 		writeError(w, err)

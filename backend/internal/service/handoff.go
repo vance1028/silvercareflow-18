@@ -46,17 +46,3 @@ func (s *Service) AcceptChecked(ctx context.Context, meta RequestMeta, in reposi
 	}
 	return s.AcceptCareTask(ctx, meta, in, version)
 }
-
-func (s *Service) HandoffUnchecked(ctx context.Context, meta RequestMeta, in repository.HandoffInput, version int64) error {
-	if in.RecordedAt.IsZero() {
-		in.RecordedAt = s.now()
-	}
-	return s.HandoffCareTask(ctx, meta, in, version)
-}
-
-func (s *Service) ReceiveUnchecked(ctx context.Context, meta RequestMeta, in repository.HandoffInput, version int64) error {
-	if in.RecordedAt.IsZero() {
-		in.RecordedAt = s.now()
-	}
-	return s.AcceptCareTask(ctx, meta, in, version)
-}
